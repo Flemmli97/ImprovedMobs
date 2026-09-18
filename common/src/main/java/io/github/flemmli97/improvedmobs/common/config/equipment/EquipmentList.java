@@ -75,7 +75,7 @@ public class EquipmentList {
     public static void initEquip(HolderLookup.Provider provider, ItemUseLookupManager manager) {
         try {
             Path path = CrossPlatformStuff.INSTANCE.configDirPath().resolve("improvedmobs").resolve("equipment.json");
-            DynamicOps<JsonElement> ops = provider.createSerializationContext(JsonOps.INSTANCE);
+            DynamicOps<JsonElement> ops = provider.createSerializationContext(provider.createSerializationContext(JsonOps.INSTANCE));
             if (!Files.exists(path)) {
                 initDefaultVals(manager, provider);
                 Files.createFile(path);
