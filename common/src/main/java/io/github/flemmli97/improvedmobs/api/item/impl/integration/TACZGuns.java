@@ -57,9 +57,10 @@ public class TACZGuns implements ItemUseHandler {
         entity.lookAt(EntityAnchorArgument.Anchor.EYES, target.getEyePosition());
         if (entity.hasLineOfSight(target)) {
             IGunOperator operator = IGunOperator.fromLivingEntity(entity);
+            operator.initialData();
             ShootResult result = operator.shoot(() -> entity.getViewXRot(1), () -> entity.getViewYRot(1));
             switch (result) {
-                case NOT_DRAW -> {
+                case NOT_DRAW, UNKNOWN_FAIL -> {
                     operator.draw(() -> entity.getItemInHand(hand));
                     return (int) Math.ceil(index.getGunData().getDrawTime() * 20.);
                 }
@@ -90,6 +91,7 @@ public class TACZGuns implements ItemUseHandler {
             case SHOTGUN -> 6;
             case RPG -> 8;
             case SNIPER -> 11;
+            case DMR -> 3;
         };
     }
 

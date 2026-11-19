@@ -46,6 +46,7 @@ public class OtherScores {
                     case RPG -> 1650;
                     case SNIPER -> 1750;
                     case MG -> 2000;
+                    case DMR -> 1700;
                 };
                 double rate = gunData.getRoundsPerMinute(gunData.getFireModeSet().getFirst());
                 score += switch (gunData.getFireModeSet().getFirst()) {
