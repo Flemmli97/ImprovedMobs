@@ -13,6 +13,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.pathfinder.NodeEvaluator;
 import net.minecraft.world.level.pathfinder.PathComputationType;
+import net.minecraft.world.level.pathfinder.PathfindingContext;
 import net.minecraft.world.level.pathfinder.SwimNodeEvaluator;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -32,32 +33,39 @@ public abstract class SwimNodeEvaluatorMixin extends NodeEvaluator implements No
     }
 
     @WrapOperation(method = "getPathTypeOfMob", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isPathfindable(Lnet/minecraft/world/level/pathfinder/PathComputationType;)Z", ordinal = 0))
-    private boolean pathTypeCheckFirst(BlockState state, PathComputationType type, Operation<Boolean> original, @Local BlockPos.MutableBlockPos pos) {
-        if (PathFindingUtils.BREAKABLE.equals(this.improvedMobs$pathTypeOf(pos))) {
+    private boolean pathTypeCheckFirst(BlockState state, PathComputationType type, Operation<Boolean> original, PathfindingContext pathTypeContext, @Local BlockPos.MutableBlockPos pos) {
+        if (PathFindingUtils.BREAKABLE.equals(this.improvedMobs$pathTypeOfWith(pathTypeContext, pos))) {
             return true;
         }
         return original.call(state, type);
     }
 
     @WrapOperation(method = "getPathTypeOfMob", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/state/BlockState;isPathfindable(Lnet/minecraft/world/level/pathfinder/PathComputationType;)Z", ordinal = 1))
-    private boolean pathTypeCheck(BlockState state, PathComputationType type, Operation<Boolean> original, @Local BlockPos.MutableBlockPos pos) {
-        if (PathFindingUtils.BREAKABLE.equals(this.improvedMobs$pathTypeOf(pos))) {
+    private boolean pathTypeCheck(BlockState state, PathComputationType type, Operation<Boolean> original, PathfindingContext pathTypeContext, @Local BlockPos.MutableBlockPos pos) {
+        if (PathFindingUtils.BREAKABLE.equals(this.improvedMobs$pathTypeOfWith(pathTypeContext, pos))) {
             return true;
         }
         return original.call(state, type);
     }
 
     @ModifyExpressionValue(method = "getPathTypeOfMob", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/material/FluidState;is(Lnet/minecraft/tags/TagKey;)Z"))
-    private boolean fluidCheck(boolean original, @Local BlockPos.MutableBlockPos pos, @Local BlockState state) {
-        if (PathFindingUtils.BREAKABLE.equals(this.improvedMobs$pathTypeOf(pos))) {
+    private boolean fluidCheck(boolean original, PathfindingContext pathTypeContext, @Local BlockPos.MutableBlockPos pos, @Local BlockState state) {
+        if (PathFindingUtils.BREAKABLE.equals(this.improvedMobs$pathTypeOfWith(pathTypeContext, pos))) {
             return true;
         }
         return original;
     }
 
+    @Unique
+    private ResourceLocation improvedMobs$pathTypeOfWith(PathfindingContext context, BlockPos pos) {
+        if (context == null)
+            return null;
+        return this.improvedMobs$pathTypePosCache.computeIfAbsent(pos.asLong(),
+                p -> PathFindingUtils.pathType(context.level(), context.getBlockState(pos), pos, this.mob, PathFindingUtils.BREAKABLE));
+    }
+
     @Override
     public ResourceLocation improvedMobs$pathTypeOf(BlockPos pos, ResourceLocation... only) {
-        return this.improvedMobs$pathTypePosCache.computeIfAbsent(pos.asLong(),
-                p -> PathFindingUtils.pathType(this.currentContext.level(), this.currentContext.getBlockState(pos), pos, this.mob, PathFindingUtils.BREAKABLE));
+        return this.improvedMobs$pathTypeOfWith(this.currentContext, pos);
     }
 }
