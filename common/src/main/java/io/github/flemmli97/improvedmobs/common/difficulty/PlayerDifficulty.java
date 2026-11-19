@@ -6,6 +6,8 @@ import io.github.flemmli97.tenshilib.common.attachment.SerializableAttachment;
 import io.github.flemmli97.tenshilib.common.utils.math.parser.VariableMap;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
 
 public class PlayerDifficulty implements SerializableAttachment<CompoundTag, PlayerDifficulty> {
 
@@ -13,6 +15,9 @@ public class PlayerDifficulty implements SerializableAttachment<CompoundTag, Pla
     private int difficultyIndex;
 
     private boolean paused;
+
+    private double lastX, lastY, lastZ;
+    private int afkTick;
 
     public PlayerDifficulty() {
     }
@@ -33,6 +38,9 @@ public class PlayerDifficulty implements SerializableAttachment<CompoundTag, Pla
     }
 
     public void increaseCurrent(VariableMap vars) {
+        if (this.afkTick() > Config.CommonConfig.afkTick) {
+            return;
+        }
         double current = this.difficultyLevel;
         DifficultyExpressionConfig.DifficultyExpression difficulty = Config.CommonConfig.difficultyIncrease.get(current, this.difficultyIndex);
         this.difficultyIndex = difficulty.getIndex();
@@ -45,6 +53,22 @@ public class PlayerDifficulty implements SerializableAttachment<CompoundTag, Pla
 
     public boolean paused() {
         return this.paused;
+    }
+
+    public void tick(ServerPlayer player) {
+        Vec3 pos = player.position();
+        if (pos.distanceToSqr(this.lastX, this.lastY, this.lastZ) > 0.0001) {
+            this.afkTick = 0;
+        } else {
+            this.afkTick++;
+        }
+        this.lastX = pos.x();
+        this.lastY = pos.y();
+        this.lastZ = pos.z();
+    }
+
+    public int afkTick() {
+        return this.afkTick;
     }
 
     @Override

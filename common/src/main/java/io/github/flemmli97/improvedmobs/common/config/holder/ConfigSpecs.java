@@ -58,6 +58,7 @@ public class ConfigSpecs {
         public final ModConfigSpec.BooleanValue friendlyFire;
         public final ModConfigSpec.ConfigValue<List<String>> petArmorBlackList;
         public final ModConfigSpec.BooleanValue petWhiteList;
+        public final ModConfigSpec.IntValue afkTick;
 
         //Black-WhiteList
         public final ModConfigSpec.ConfigValue<List<String>> featureBlacklist;
@@ -159,6 +160,7 @@ public class ConfigSpecs {
             this.friendlyFire = builder.comment("Disable/Enable friendly fire for owned pets.").define("FriendlyFire", Config.CommonConfig.friendlyFire);
             this.petArmorBlackList = builder.comment("Blacklist for pet you should't be able to give armor to. Pets from mods, which have custom armor already should be included here (for balancing reasons).").define("Pet Blacklist", Config.CommonConfig.petArmorBlackList, stringList());
             this.petWhiteList = builder.comment("Treat pet blacklist as whitelist").define("Pet Whitelist", Config.CommonConfig.petWhiteList);
+            this.afkTick = builder.comment("Player not moving for this long will not have their difficulty increase. Set to 0 to disable. Time is in ticks").defineInRange("AFK Timer", Config.CommonConfig.afkTick, 0, Integer.MAX_VALUE);
             builder.pop();
 
             builder.comment("Enable/Disable difficulty features").push("features");

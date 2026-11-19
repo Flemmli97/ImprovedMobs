@@ -31,6 +31,7 @@ public class ConfigLoader {
         Config.CommonConfig.friendlyFire = ConfigSpecs.COMMON_CONF.friendlyFire.get();
         Config.CommonConfig.petArmorBlackList = ConfigSpecs.COMMON_CONF.petArmorBlackList.get();
         Config.CommonConfig.petWhiteList = ConfigSpecs.COMMON_CONF.petWhiteList.get();
+        Config.CommonConfig.afkTick = ConfigSpecs.COMMON_CONF.afkTick.get();
 
         List<DifficultyFeatures> featureList = ConfigSpecs.COMMON_CONF.featureBlacklist.get()
                 .stream().map(DifficultyFeatures::valueOf).toList();

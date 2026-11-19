@@ -60,6 +60,7 @@ public class Config {
         public static Pos2iConfig centerPos = new Pos2iConfig();
         public static List<String> petArmorBlackList = new ArrayList<>();
         public static boolean petWhiteList;
+        public static int afkTick;
 
         // Feature config
         public static Set<DifficultyFeatures> featureBlacklist = EnumSet.noneOf(DifficultyFeatures.class);

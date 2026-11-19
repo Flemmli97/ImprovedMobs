@@ -2,6 +2,7 @@ package io.github.flemmli97.improvedmobs.fabric.mixin;
 
 import com.mojang.authlib.GameProfile;
 import io.github.flemmli97.improvedmobs.ImprovedMobs;
+import io.github.flemmli97.improvedmobs.common.events.EventCalls;
 import io.github.flemmli97.improvedmobs.common.registry.ImprovedMobsAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -32,5 +33,10 @@ public abstract class ServerPlayerMixin extends Player {
         if (data != null) {
             ImprovedMobsAttachments.PLAYER_DIFFICULTY.get().get(this).read(data, this.registryAccess());
         }
+    }
+
+    @Inject(method = "tick", at = @At("RETURN"))
+    private void onTick(CallbackInfo info) {
+        EventCalls.playerTick((ServerPlayer) (Object) this);
     }
 }

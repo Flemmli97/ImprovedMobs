@@ -5,6 +5,7 @@ import io.github.flemmli97.improvedmobs.api.DifficultyFeatures;
 import io.github.flemmli97.improvedmobs.api.datapack.EntityOverridesManager;
 import io.github.flemmli97.improvedmobs.common.config.Config;
 import io.github.flemmli97.improvedmobs.common.difficulty.DifficultyData;
+import io.github.flemmli97.improvedmobs.common.difficulty.PlayerDifficulty;
 import io.github.flemmli97.improvedmobs.common.entities.RiddenSummonEntity;
 import io.github.flemmli97.improvedmobs.common.entities.ai.BlockBreakGoal;
 import io.github.flemmli97.improvedmobs.common.entities.ai.FlyRidingGoal;
@@ -103,6 +104,11 @@ public class EventCalls {
                 data.increaseDifficulty(shouldIncrease, level.getDayTime(), level.getServer());
             }
         }
+    }
+
+    public static void playerTick(ServerPlayer player) {
+        PlayerDifficulty data = ImprovedMobsAttachments.PLAYER_DIFFICULTY.get().get(player);
+        data.tick(player);
     }
 
     public static void onEntityLoad(Mob mob) {
