@@ -1,3 +1,10 @@
+Improved Mobs 1.16.1
+================
+- Fix some crashes with dynamic tag compute
+- Fix SwimNodeEvaluator nullpointer
+- Update TaCZ integration
+- Add AFK timer: Not moving for this long will not increase player difficulty
+
 Improved Mobs 1.16.0.b
 ================
 - Fix neoforge toml
