@@ -37,7 +37,7 @@ public class DynamicTags {
                     if (entity instanceof Animal) {
                         handler.add(ANIMAL_MOBS, type);
                     }
-                } catch (Exception e) {
+                } catch (Throwable e) {
                     ImprovedMobs.LOGGER.error("Error during default entity config for EntityType {}, skipping this type. Cause: {}", type.key(), e.getMessage());
                 }
             });
